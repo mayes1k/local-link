@@ -11,7 +11,7 @@ const path = require('path');
 const os = require('os');
 
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, 'public');
 const MAX_BODY = 1024 * 1024;
 const ID_RE = /^[a-f0-9]{16}$/;
 const MIME = {

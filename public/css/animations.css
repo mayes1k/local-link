@@ -1,0 +1,69 @@
+/* Local-Link — subtle, fast animations. Reduced-motion rules at the bottom. */
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes file-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes file-out { to { opacity: 0; transform: translateX(18px); max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes check-pop { 0% { transform: scale(0); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes stripes { to { background-position: 28px 0; } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Page load: staggered reveal */
+.reveal { animation: fade-up .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+/* Devices */
+.device, .device-skeleton, .empty { animation: pop-in .3s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.device[aria-pressed="true"] .device-check { animation: check-pop .28s var(--ease); }
+.device[aria-pressed="true"] .avatar { animation: pop-in .25s var(--ease); }
+.skeleton { animation: shimmer 1.3s linear infinite; }
+.is-spinning .icon { animation: spin .8s linear infinite; }
+.dot-live { animation: pulse-ring 2.2s ease-out infinite; }
+.device-status .dot-live { animation-duration: 2.8s; }
+
+/* Drag & drop */
+.dropzone.is-dragover .dz-icon { animation: bob .8s ease-in-out infinite; }
+
+/* Files */
+.file-item { animation: file-in .28s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.file-item.is-leaving { animation: file-out .2s ease-in forwards; animation-delay: 0s; pointer-events: none; }
+.file-item[data-status="sending"] .progress-bar {
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, .22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, .22) 75%, transparent 75%);
+  background-size: 28px 28px; animation: stripes 1s linear infinite;
+}
+.progress--lg .progress-bar {
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, .22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, .22) 75%, transparent 75%);
+  background-size: 28px 28px; animation: stripes 1s linear infinite;
+}
+.overall:not([hidden]) { animation: fade-up .25s var(--ease) both; }
+.files:not([hidden]) { animation: fade-up .3s var(--ease) both; }
+
+/* Profile edit + errors */
+.name-form:not([hidden]) { animation: fade-in .18s ease both; }
+.field-error:not([hidden]) { animation: shake .3s ease both; }
+.input.is-shaking { animation: shake .3s ease; }
+
+/* Toasts */
+.toast { animation: toast-in .25s var(--ease) both; }
+.toast.is-leaving { animation: toast-out .18s ease-in forwards; }
+
+/* Theme switch */
+.card, .dropzone, .files, .file-item, .sheet, .app-header { transition-property: background-color, border-color, color, box-shadow, transform, opacity; transition-duration: var(--dur); }
+
+/* ---------- Reduced motion (system setting OR in-app toggle) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+}
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}

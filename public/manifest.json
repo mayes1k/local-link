@@ -1,0 +1,13 @@
+{
+  "name": "Local-Link",
+  "short_name": "Local-Link",
+  "description": "Open source file sharing between devices.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8ff",
+  "theme_color": "#1f6feb",
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
