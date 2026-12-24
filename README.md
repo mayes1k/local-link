@@ -2,6 +2,8 @@
 
 Open source file sharing between devices. This is the **first web prototype**: HTML5, CSS3 and vanilla JavaScript, no framework, no build step, no dependency.
 
+Link : local-link.revlo.workers.dev
+
 > **Status:** real transfers. Files go device-to-device on your local network (WebRTC data channel, with automatic fallback to a relay through the server if the Wi-Fi blocks direct connections). The receiver accepts or declines, then saves the file. Optional **demo devices** (Settings, off by default) are simulated and always labelled "Simulated · not sent". Received files are held in memory until saved (1 GB limit for now). Not encrypted yet.
 
 ## Run (to see other devices)
